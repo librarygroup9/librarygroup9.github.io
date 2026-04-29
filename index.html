@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>App Development | SDLC & Android Studio Deep Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #f97316, #fbbf24); border-radius: 10px; }
+    body { font-family: 'Space Grotesk', 'Inter', sans-serif; background: radial-gradient(ellipse at 20% 30%, #0a0f1e, #03050b); min-height: 100vh; }
+    .gradient-text {
+      background: linear-gradient(135deg, #f97316, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% auto;
+      animation: shimmer 3s ease infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .nav-active {
+      background: linear-gradient(95deg, rgba(249, 115, 22, 0.2), rgba(251, 191, 36, 0.1));
+      border-left: 3px solid #f97316;
+      color: #f97316;
+      box-shadow: inset 0 0 8px rgba(249, 115, 22, 0.2);
+    }
+    .sdlc-card {
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.4));
+    }
+    .sdlc-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(251, 191, 36, 0.08));
+      border-left-width: 4px;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+    .prose-custom p {
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+    .prose-custom ul, .prose-custom ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+    .prose-custom li {
+      margin-bottom: 0.5rem;
+    }
+    .glass-sidebar {
+      background: rgba(8, 12, 25, 0.85);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(249, 115, 22, 0.3);
+      box-shadow: 4px 0 20px -8px rgba(0, 0, 0, 0.5);
+    }
+    .glass-card {
+      background: rgba(18, 25, 45, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.4);
+    }
+    .glass-card:hover {
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(249, 115, 22, 0.2);
+      background: rgba(22, 32, 55, 0.65);
+    }
+    .hero-glow {
+      position: relative;
+    }
+    .hero-glow::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: -20%;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle at 30% 20%, rgba(249, 115, 22, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .button-soft {
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+    }
+    .button-soft:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #f97316, #fbbf24, transparent);
+      border-radius: 3px;
+    }
+    .topic-button {
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .topic-button::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(95deg, rgba(249, 115, 22, 0.15), transparent);
+      transition: width 0.3s ease;
+      z-index: -1;
+    }
+    .topic-button:hover::before {
+      width: 100%;
+    }
+    .badge-glow {
+      background: rgba(249, 115, 22, 0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.2);
+    }
+    .source-box {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3));
+      border-left: 3px solid #f97316;
+    }
+    .source-link {
+      transition: color 0.2s;
+    }
+    .source-link:hover {
+      color: #f97316;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="text-slate-200 antialiased hero-glow relative" style="font-family: 'Space Grotesk', 'Inter', sans-serif;">
+
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+
+<script>
+  const { useState, useMemo } = React;
+
+  const INTERNET_SOURCES = [
+    { name: "Android Developers Official Documentation", url: "https://developer.android.com/docs", icon: "🤖", description: "Official Android SDK, Android Studio guides, and API reference" },
+    { name: "Oracle Java Documentation", url: "https://docs.oracle.com/en/java/", icon: "☕", description: "Java programming language fundamentals" },
+    { name: "Agile Alliance", url: "https://www.agilealliance.org/agile101/", icon: "🔄", description: "Agile methodology principles" },
+    { name: "Atlassian SDLC Guide", url: "https://www.atlassian.com/agile/software-development", icon: "📊", description: "Complete SDLC models comparison" },
+    { name: "GeeksforGeeks - Software Engineering", url: "https://www.geeksforgeeks.org/software-engineering/", icon: "📚", description: "SDLC models, software evolution laws" },
+    { name: "Lehman's Laws of Software Evolution", url: "https://en.wikipedia.org/wiki/Lehman%27s_laws_of_software_evolution", icon: "📜", description: "The eight laws of software evolution" },
+    { name: "TutorialsPoint - Android Studio", url: "https://www.tutorialspoint.com/android/index.htm", icon: "💻", description: "Android Studio tutorials" },
+    { name: "IBM - V-Model", url: "https://www.ibm.com/topics/v-model", icon: "✅", description: "V-Model methodology" },
+    { name: "DevOps.com", url: "https://devops.com/what-is-devops/", icon: "🚀", description: "DevOps culture and CI/CD" },
+    { name: "Flutter Official Docs", url: "https://docs.flutter.dev/", icon: "🦋", description: "Cross-platform SDK development" },
+    { name: "React Native Documentation", url: "https://reactnative.dev/docs/getting-started", icon: "⚛️", description: "Build native apps using React" },
+    { name: "Firebase Documentation", url: "https://firebase.google.com/docs", icon: "🔥", description: "Backend SDKs for mobile apps" }
+  ];
+
+  // FULL ORIGINAL CORE CONTENT - RESTORED
+  const TOPICS = [
+    {
+      id: "intro",
+      title: "📱 Introduction to App Development",
+      category: "Foundations",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400 text-lg">What is Software Development?</strong><br/>
+          Software development is the structured process of creating applications that run on computers, smartphones, and embedded systems. Unlike hardware (physical components), software is a set of logical instructions that can be changed, updated, and adapted without replacing physical parts. This flexibility is why the same phone can run a game, a banking app, or a navigation system.</p>
+          
+          <p><strong class="text-orange-400">📱 Mobile vs Desktop Development</strong><br/>
+          Mobile app development faces unique constraints: limited battery life, smaller screen sizes, touch-based interaction, cellular connectivity variability, and platform-specific SDKs (Android SDK vs iOS SDK). Desktop apps typically have more resources but must handle different input methods (keyboard/mouse) and window management.</p>
+          
+          <p><strong class="text-orange-400">🔄 The Eight Laws of Software Evolution (Lehman's Laws)</strong><br/>
+          These laws, formulated by Meir M. Lehman in the 1980s, describe how real-world software systems inevitably change and age. They are critical for long-term project planning and maintenance strategies:</p>
+          <ul>
+            <li><strong>Continuing Change:</strong> A software system must constantly adapt to real-world changes (new OS versions, security threats, user needs) or become progressively less useful.</li>
+            <li><strong>Increasing Complexity:</strong> As a system evolves, its structural complexity tends to increase unless explicit work is done to reduce it (refactoring, modularization).</li>
+            <li><strong>Conservation of Familiarity:</strong> The knowledge about how and why the software was developed must be preserved. Without this, implementing changes becomes dangerous and error-prone.</li>
+            <li><strong>Continuing Growth:</strong> The functionality of a system expands to satisfy changing business or lifestyle requirements, leading to larger codebases over time.</li>
+            <li><strong>Reducing Quality:</strong> Unless rigorously maintained and adapted, the quality of a software system (performance, reliability, maintainability) declines.</li>
+            <li><strong>Feedback System:</strong> Software evolution is controlled by multi-loop, multi-level feedback. Changes must be informed by user feedback, bug reports, and performance metrics.</li>
+            <li><strong>Self Regulation:</strong> The evolution processes are self-regulating; product and process measures tend to follow normal (statistical) distributions.</li>
+            <li><strong>Organization Stability:</strong> The average global activity rate (work done) in an evolving system remains invariant over the product's lifetime, regardless of the organization size.</li>
+          </ul>
+          
+          <p><strong class="text-orange-400">🏗️ Core App Architecture Patterns</strong><br/>
+          Modern apps follow patterns like MVC (Model-View-Controller), MVVM (Model-View-ViewModel), or Clean Architecture. These separate concerns: data logic (Model), user interface (View), and business logic (Controller/ViewModel). Separation improves testability, maintainability, and team collaboration.</p>
+          
+          <div class="bg-gradient-to-br from-orange-950/40 to-amber-950/20 p-4 rounded-xl border-l-4 border-orange-500 mt-4 shadow-inner">
+            <p class="text-sm font-mono text-orange-200">📌 Real-world example: A banking app must continuously adapt to new security patches, regulatory changes, and user feedback — directly applying Continuing Change, Feedback System, and Reducing Quality laws. Without active refactoring (Increasing Complexity law), the codebase becomes unmaintainable.</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: "sdlc-types",
+      title: "🔄 Types of SDLC Models",
+      category: "SDLC",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400 text-lg">What is SDLC?</strong><br/>
+          The Software Development Life Cycle (SDLC) is a structured framework that guides teams through planning, creating, testing, and deploying software. Each model offers different trade-offs between flexibility, predictability, risk management, and customer involvement. Choosing the right model depends on project size, requirement stability, team expertise, and business constraints.</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5 mb-5">
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-blue-500 sdlc-card"><strong class="text-blue-300 text-lg">💧 Waterfall (Sequential)</strong><br/>Phases: Requirements → Design → Implementation → Testing → Deployment → Maintenance. Each phase must be 100% complete before the next begins. <em>Best for:</em> Fixed, well-understood requirements (e.g., government contracts, safety-critical systems). <em>Weakness:</em> No flexibility for changes; testing happens late.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-green-500 sdlc-card"><strong class="text-green-300 text-lg">🔄 Agile (Iterative)</strong><br/>Work is divided into short sprints (1-4 weeks). Customer feedback after each sprint. Example: LMS built incrementally: sprint 1 = login, sprint 2 = lesson upload, sprint 3 = assignments. <em>Best for:</em> Projects with evolving requirements.<br/><em>Frameworks:</em> Scrum, Kanban, XP.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-purple-500 sdlc-card"><strong class="text-purple-300 text-lg">🌀 Spiral (Risk-Driven)</strong><br/>Combines waterfall and prototyping. Each spiral: 1) Determine objectives, 2) Identify risks, 3) Develop & test, 4) Plan next iteration. <em>Best for:</em> Large, complex, high-risk projects (e.g., spacecraft software).</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-amber-500 sdlc-card"><strong class="text-amber-300 text-lg">🧪 Prototype (Evolutionary)</strong><br/>Build a working model (prototype) early. Users interact → give feedback → refine → repeat until requirements are clear. Then build the final system. <em>Best for:</em> Unclear or vague requirements (UI-heavy projects).</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-cyan-500 sdlc-card"><strong class="text-cyan-300 text-lg">📦 Incremental</strong><br/>Product is designed, built, and delivered in pieces (increments). Each increment adds functionality. Core features are delivered first. Example: LMS Increment 1 = login/dashboard; Increment 2 = lessons; Increment 3 = assignments & grading.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-rose-500 sdlc-card"><strong class="text-rose-300 text-lg">⚡ RAD (Rapid Application Development)</strong><br/>Focuses on rapid prototyping and fast feedback. Uses reusable components, automated code generation, and joint application design (JAD) workshops. <em>Best for:</em> Time-sensitive projects with modular architectures.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-indigo-500 sdlc-card"><strong class="text-indigo-300 text-lg">✅ V-Model (Verification & Validation)</strong><br/>Extension of Waterfall with a corresponding test phase for each development phase. Left side: requirements → design → coding. Right side: unit testing → integration testing → system testing → acceptance testing. <em>Emphasis:</em> Test planning from the start.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-orange-500 sdlc-card"><strong class="text-orange-300 text-lg">🚀 DevOps (Development + Operations)</strong><br/>Cultural and technical movement that unifies development and IT operations. Key practices: Continuous Integration (CI), Continuous Delivery (CD), infrastructure as code, automated monitoring, and rapid feedback. <em>Goal:</em> Frequent, reliable releases.</div>
+            <div class="bg-slate-800/60 p-4 rounded-xl border-l-4 border-red-500 sdlc-card"><strong class="text-red-300 text-lg">💥 Big-Bang</strong><br/>Minimal planning, all resources are thrown at the project at once. Coding starts without clear design or requirements. Testing and integration happen at the end. <em>Risk:</em> Very high. <em>Best for:</em> Small experimental projects or academic exercises. NOT recommended for production systems.</div>
+          </div>
+          
+          <p><strong class="text-orange-400">📚 Case Study: School Biometric Attendance System</strong><br/>
+          <em>Scenario:</em> A 5-year-old biometric system fails to detect fingerprints, crashes during peak hours, and is incompatible with new hardware. The interface still uses outdated schedules.</p>
+          <ul>
+            <li><strong>Observed Laws:</strong> Reducing Quality (performance degraded), Continuing Change (failed to adapt to new HW), Increasing Complexity (crashes due to tangled code).</li>
+            <li><strong>Recommendation:</strong> Adopt an Incremental + Agile hybrid. First increment: replace fingerprint module with modern SDK. Second increment: update UI and schedule engine. Use continuous feedback from teachers.</li>
+          </ul>
+
+          <p><strong class="text-orange-400">📱 Case Study: Bank Mobile App Update</strong><br/>
+          After update, users complain about slower loading, confusing design, and missing familiar features. <em>Laws violated:</em> Conservation of Familiarity (users wanted old interface) and Increasing Complexity (new features introduced bugs). <em>Solution:</em> Roll back UX to familiar patterns, add A/B testing, use feedback system loop before full deployment.</p>
+        </div>
+      `
+    },
+    {
+      id: "implementation-debug",
+      title: "🐞 Implementation & Debugging of Software",
+      category: "Engineering",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400">Implementation Phase</strong><br/>
+          Implementation transforms design documents into executable code. Key principles: follow coding standards, write self-documenting code, use version control (Git), perform code reviews, and write unit tests alongside production code. The goal is not just working software, but maintainable, readable, and testable software.</p>
+          
+          <p><strong class="text-orange-400">🐛 Systematic Debugging Process</strong><br/>
+          Debugging is the art of identifying and removing bugs. A systematic approach saves hours of frustration:</p>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li><strong>Reproduce the bug reliably</strong> — find the exact steps that trigger the issue.</li>
+            <li><strong>Isolate the cause</strong> — use breakpoints, logging, or binary search to narrow down the faulty code block.</li>
+            <li><strong>Understand why</strong> — analyze variables, call stack, and state. Don't guess.</li>
+            <li><strong>Fix the root cause</strong> — not just the symptom. Change the minimal amount of code.</li>
+            <li><strong>Test the fix</strong> — ensure the bug is gone and no regression is introduced.</li>
+            <li><strong>Document the lesson</strong> — add a comment or update test cases to prevent recurrence.</li>
+          </ol>
+          
+          <p><strong class="text-orange-400">🔧 Essential Debugging Tools in Android Studio</strong></p>
+          <ul>
+            <li><strong>Breakpoints:</strong> Pause execution at any line. Conditional breakpoints stop only when a condition is met (e.g., counter == 5).</li>
+            <li><strong>Watchpoints:</strong> Pause when a specific variable is accessed or modified.</li>
+            <li><strong>Logcat:</strong> Android's logging system. Use Log.d(), Log.e(), Log.i() with tags. Filter by tag, priority, or regex.</li>
+            <li><strong>Memory Profiler:</strong> Detect memory leaks by tracking allocations and deallocations in real time.</li>
+            <li><strong>CPU Profiler:</strong> Identify performance bottlenecks — method traces show which functions consume the most time.</li>
+            <li><strong>Layout Inspector:</strong> Debug UI hierarchy, view properties, and rendering issues without recompiling.</li>
+          </ul>
+          
+          <div class="bg-gradient-to-r from-orange-950/50 to-amber-950/30 p-4 rounded-lg border border-orange-700/50 mt-4 shadow-lg">
+            <p class="text-sm font-mono text-orange-200">💡 Golden Logcat tip: <code class="bg-black/50 px-2 py-0.5 rounded">adb logcat -s MyTag:D *:S</code> shows only debug messages from 'MyTag' while suppressing all others.</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: "classes-software",
+      title: "🗂️ Classes of Software",
+      category: "Fundamentals",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400 text-lg">1. System Software</strong><br/>
+          System software provides a platform for other software. It manages hardware resources, provides basic services, and enables application software to run. Key types:</p>
+          <ul>
+            <li><strong>Operating Systems:</strong> Windows, Linux, macOS, Android, iOS — manage processes, memory, file systems, and peripherals.</li>
+            <li><strong>Device Drivers:</strong> Low-level software that allows the OS to communicate with specific hardware (printer drivers, GPU drivers).</li>
+            <li><strong>Utilities:</strong> Disk cleanup, antivirus, backup tools, file managers — perform maintenance tasks.</li>
+            <li><strong>Firmware:</strong> Permanent software embedded in hardware devices (BIOS, router firmware).</li>
+          </ul>
+          
+          <p><strong class="text-orange-400 text-lg">2. Application Software</strong><br/>
+          Application software performs specific end-user tasks. It cannot run directly on hardware — it requires system software (OS) to function. Examples:</p>
+          <ul>
+            <li><strong>Productivity:</strong> Microsoft Office, Google Docs, Notion</li>
+            <li><strong>Communication:</strong> WhatsApp, Slack, Zoom, Email clients</li>
+            <li><strong>Creative & Media:</strong> Adobe Photoshop, Premiere Pro, Spotify, VLC</li>
+            <li><strong>Mobile Apps:</strong> Instagram, Uber, TikTok, Banking apps</li>
+            <li><strong>Enterprise Software:</strong> CRM (Salesforce), ERP (SAP), LMS systems</li>
+          </ul>
+          
+          <p><strong class="text-orange-400 text-lg">3. Programming Software</strong><br/>
+          Programming software is used by developers to create, test, and debug other software. It forms the toolchain:</p>
+          <ul>
+            <li><strong>Compilers:</strong> Translate high-level language (Java, C++) into machine code. Examples: javac, GCC.</li>
+            <li><strong>Interpreters:</strong> Execute source code line by line. Examples: Python interpreter, JavaScript engine.</li>
+            <li><strong>Linkers:</strong> Combine compiled object files into a single executable.</li>
+            <li><strong>Debuggers:</strong> Allow step-by-step execution, breakpoints, variable inspection. Examples: GDB, Android Studio debugger.</li>
+            <li><strong>IDEs (Integrated Development Environments):</strong> Combine editor, compiler, debugger, and build tools. Examples: Android Studio, VS Code, IntelliJ IDEA.</li>
+            <li><strong>Build Tools:</strong> Automate compilation, testing, packaging. Examples: Gradle, Maven, Make.</li>
+          </ul>
+          
+          <p><strong class="text-orange-400">🔄 How They Work Together:</strong> A developer writes Java code in Android Studio (Programming Software). The code is compiled by javac (compiler) and packaged by Gradle (build tool). The resulting APK runs on Android OS (System Software). The user interacts with the banking app (Application Software).</p>
+        </div>
+      `
+    },
+    {
+      id: "types-app-sdk",
+      title: "📦 Types of App SDK",
+      category: "Development Tools",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400">What is an SDK?</strong><br/>An SDK (Software Development Kit) is a collection of tools, libraries, documentation, code samples, and APIs that help developers build applications for a specific platform or service.</p>
+          
+          <p><strong class="text-orange-400">📱 Native SDKs</strong><br/>
+          <strong>Android SDK:</strong> Includes Android Studio, emulator, ADB, Gradle, Android APIs (camera, GPS, sensors), and support libraries. Language: Java/Kotlin. Pros: Full hardware access, best performance, latest OS features first. Cons: Android-only code, steeper learning curve.<br/>
+          <strong>iOS SDK:</strong> Xcode IDE, iOS Simulator, Swift/Objective-C, UIKit, Metal (graphics). Pros: Optimized for Apple ecosystem, excellent documentation. Cons: Requires Mac hardware, app store approval process.</p>
+          
+          <p><strong class="text-orange-400">🌍 Cross-Platform SDKs</strong><br/>
+          Write code once, deploy to both Android and iOS.<br/>
+          - <strong>Flutter (Google):</strong> Uses Dart language, own rendering engine. Hot reload, expressive UI. Pros: Fast development, consistent UI.<br/>
+          - <strong>React Native (Meta):</strong> Uses JavaScript/React, bridges to native components. Pros: Large community, web developer friendly.<br/>
+          - <strong>.NET MAUI / Xamarin:</strong> C#, shares logic across platforms. Good for enterprise apps.</p>
+          
+          <p><strong class="text-orange-400">☁️ Cloud / Backend SDKs</strong><br/>
+          - <strong>Firebase SDK:</strong> Authentication, real-time database, cloud functions, analytics, push notifications.<br/>
+          - <strong>Stripe SDK:</strong> Payment processing integration.<br/>
+          - <strong>AWS Amplify:</strong> Backend services (storage, APIs, authentication) for mobile apps.</p>
+          
+          <div class="bg-slate-800/60 p-4 rounded-lg mt-4">
+            <p class="text-sm">✅ <strong>How to choose an SDK?</strong> Consider: target audience (iOS vs Android vs both), performance needs (games often need native), team expertise (JavaScript vs Kotlin vs Dart), and access to device features.</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: "android-env-tools",
+      title: "💻 Android Studio Environment Tools",
+      category: "Android",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong class="text-orange-400 text-lg">What is Android Studio?</strong><br/>
+          Android Studio is the official Integrated Development Environment (IDE) for Android app development, built on JetBrains IntelliJ IDEA. It provides a complete suite of tools for building, testing, debugging, and profiling Android applications. Released by Google in 2013, it has become the standard IDE for Android development, replacing Eclipse ADT.</p>
+          
+          <p><strong class="text-orange-400">📥 Installing Android Studio</strong><br/>
+          Download Android Studio from developer.android.com/studio. The installer includes the Android SDK, emulator, and build tools. System requirements: Windows (8GB RAM recommended), macOS (Intel or Apple Silicon), or Linux. During installation, you can choose the SDK components and emulator system images you need.</p>
+          
+          <p><strong class="text-orange-400">🏗️ Creating Your First Project</strong><br/>
+          When you open Android Studio, you're greeted with a welcome screen. To create a new project:</p>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li>Click "New Project" on the welcome screen.</li>
+            <li>Select a template — "Empty Views Activity" or "Empty Activity" is recommended for beginners.</li>
+            <li>Configure your project: Name, package name (e.g., com.example.myapp), save location, language (Kotlin or Java), and minimum SDK (API level).</li>
+            <li>Click "Finish" — Android Studio will generate the project structure and download dependencies via Gradle.</li>
+          </ol>
+          
+          <p><strong class="text-orange-400">🗂️ Understanding the Project Structure</strong><br/>
+          The main folders you'll work with:</p>
+          <ul>
+            <li><strong>app/src/main/java/</strong> — Contains your Kotlin/Java source code (activities, fragments, view models).</li>
+            <li><strong>app/src/main/res/</strong> — Resources: layout (XML UI files), drawable (images), values (colors, strings, themes), mipmap (app icons).</li>
+            <li><strong>app/src/main/AndroidManifest.xml</strong> — Declares app components, permissions, and metadata.</li>
+            <li><strong>Gradle Scripts/</strong> — build.gradle files manage dependencies, SDK versions, and build configurations.</li>
+          </ul>
+          
+          <p><strong class="text-orange-400">🖥️ Main Interface Components</strong><br/>
+          <strong>Project Tool Window:</strong> Left sidebar showing the file tree of your project (Android view is recommended for beginners).<br/>
+          <strong>Editor Area:</strong> Central area where you write code and design layouts — supports split view (Code/Design).<br/>
+          <strong>Toolbar:</strong> Top bar with Run ▶️, Debug 🐞, AVD Manager, SDK Manager icons.<br/>
+          <strong>Build Tool Window:</strong> Bottom panel showing build progress, run output, Logcat (for device logs), and terminal.<br/>
+          <strong>Device Manager:</strong> Access to AVD Manager for creating and managing emulators.</p>
+          
+          <p><strong class="text-orange-400">🎨 Designing Layouts (Visual & XML)</strong><br/>
+          Open res/layout/activity_main.xml. At the bottom, there are two tabs: <strong>Design</strong> (visual drag-and-drop editor with Palette) and <strong>Code</strong> (raw XML). The Design view allows you to drag widgets (TextView, Button, ImageView) from the Palette onto a canvas (usually ConstraintLayout). The Attributes panel on the right lets you change properties like text color, size, margins, and constraints without touching XML.</p>
+          
+          <p><strong class="text-orange-400">📱 Running on an Emulator (AVD)</strong><br/>
+          To test your app without a physical device:</p>
+          <ol class="list-decimal pl-6 space-y-2">
+            <li>Click the "Device Manager" icon (or Tools → Device Manager).</li>
+            <li>Click "Create device" → Select a phone (e.g., Pixel 6) → Next.</li>
+            <li>Download a system image (recommend API 33 or higher) → Next → Name your AVD → Finish.</li>
+            <li>Select the created AVD from the toolbar device dropdown → Click the green Run ▶️ button.</li>
+          </ol>
+          
+          <p><strong class="text-orange-400">🔧 Essential Tools in Android Studio</strong><br/>
+          <strong>SDK Manager:</strong> Manage Android SDK platforms, build tools, emulator system images, and support repositories.<br/>
+          <strong>AVD Manager:</strong> Create and manage virtual devices with custom hardware profiles (RAM, screen size, Android version).<br/>
+          <strong>Logcat:</strong> View and filter system logs from connected devices/emulators — essential for debugging.<br/>
+          <strong>Layout Inspector:</strong> Inspect the UI hierarchy of a running app to debug layout issues.<br/>
+          <strong>Gradle Sync:</strong> Button to sync your project after changing build.gradle files to download dependencies.</p>
+          
+          <div class="bg-gradient-to-br from-orange-950/40 to-amber-950/20 p-4 rounded-xl border-l-4 border-orange-500 mt-4 shadow-inner">
+            <p class="text-sm font-mono text-orange-200">💡 Pro Tip: Use keyboard shortcuts to speed up development — Ctrl+Shift+A (Find Action), Ctrl+Alt+L (Reformat Code), Alt+Enter (Quick Fix). Android Studio also supports live templates: type 'logt' + Tab to create a TAG constant, 'Toast' + Tab to generate a Toast message.</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: "android-studio-features",
+      title: "🔧 Android Studio Advanced Features & Functions",
+      category: "Android",
+      author: "Course Material",
+      details: `
+        <div class="prose-custom text-slate-300">
+          <p><strong>🎨 Layout Editor</strong> — Design UI with visual drag-and-drop or direct XML editing. Key components: Palette (widgets), Component Tree (hierarchy), Attributes panel (properties). Switch between Design (visual) and Code (XML) views.</p>
+          <p><strong>📐 ConstraintLayout</strong> — Most flexible layout. Position widgets using constraints (connections to parent or siblings). Reduces nested views, improves performance. Example: app:layout_constraintTop_toTopOf="parent" app:layout_constraintLeft_toLeftOf="parent".</p>
+          <p><strong>🔍 Code Analysis & Refactoring</strong> — Analyze → Inspect Code detects potential bugs, unused resources, performance issues. Refactoring tools: Rename (Shift+F6), Extract Method, Inline, Move. Safe refactoring updates all references automatically.</p>
+          <p><strong>📦 Version Control (Git)</strong> — VCS → Enable Version Control Integration. Commit, push, pull, branch, merge directly from IDE. Annotate lines to see who last modified each line (Git Blame).</p>
+          <p><strong>🗄️ Database Inspector</strong> — While app is running, you can query, update, and debug SQLite databases. View table data, run custom queries, and even modify values on the fly. Supports Room databases as well.</p>
+          <p><strong>⚡ Live Templates (Code Snippets)</strong> — Type shortcuts + Tab to generate boilerplate: 'logt' → <code class="text-green-300">private static final String TAG = "ClassName";</code> 'Toast' → <code class="text-green-300">Toast.makeText(context, "", Toast.LENGTH_SHORT).show();</code> 'logd' → <code class="text-green-300">Log.d(TAG, "message");</code> Create your own in Settings → Editor → Live Templates.</p>
+        </div>
+      `
+    }
+  ];
+
+  const Sidebar = ({ topics, activeId, setActiveId }) => {
+    return React.createElement("aside", { className: "w-80 bg-slate-900/80 border-r border-slate-800 p-5 flex flex-col backdrop-blur-sm overflow-auto glass-sidebar z-10 relative" }, [
+      React.createElement("div", { className: "mb-8 flex flex-col items-center border-b border-orange-500/30 pb-5" }, [
+        React.createElement("div", { className: "w-14 h-14 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20 mb-3" }, 
+          React.createElement("svg", { className: "w-8 h-8 text-slate-900", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", strokeWidth: "2" }, 
+            React.createElement("path", { d: "M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" }))
+        ),
+        React.createElement("h1", { className: "text-2xl font-black tracking-tight text-white text-center" }, "APP DEVELOPMENT")
+      ]),
+      React.createElement("div", { className: "text-xs uppercase tracking-wider text-slate-400 px-3 pb-2 font-semibold" }, "📚 Core Topics"),
+      React.createElement("nav", { className: "flex-1 space-y-1 mt-2" }, topics.map(topic => 
+        React.createElement("button", { key: topic.id, onClick: () => setActiveId(topic.id), className: `topic-button w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-start gap-2 text-sm relative ${activeId === topic.id ? "nav-active bg-orange-500/15 text-orange-400 font-medium" : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"}` }, 
+          React.createElement("span", { className: "flex-1" }, topic.title),
+          topic.id === "sdlc-types" && React.createElement("span", { className: "text-[10px] bg-purple-500/30 px-1.5 py-0.5 rounded-full ml-2 badge-glow" }, "9")
+        )
+      )),
+      React.createElement("div", { className: "mt-8 pt-5 border-t border-slate-800 text-xs text-slate-500 space-y-1" }, [
+        React.createElement("p", null, "📌 BTVTEd - Computer Programming"),
+        React.createElement("p", null, "✅ 7 Topics • 12 Internet Sources")
+      ])
+    ]);
+  };
+
+  const InternetSources = () => {
+    return React.createElement("div", { className: "mt-0 source-box bg-slate-900/50 rounded-xl p-4 border border-orange-500/20" }, [
+      React.createElement("div", { className: "flex items-center gap-2 mb-3" }, [
+        React.createElement("svg", { className: "w-5 h-5 text-orange-400", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, 
+          React.createElement("path", { d: "M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4-3-9s1.34-9 3-9m-9 9a9 9 0 019-9" })),
+        React.createElement("h3", { className: "text-orange-400 font-semibold text-sm uppercase tracking-wider" }, "🌐 Internet Sources")
+      ]),
+      React.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" }, 
+        INTERNET_SOURCES.map((src, idx) => 
+          React.createElement("a", { key: idx, href: src.url, target: "_blank", rel: "noopener noreferrer", className: "source-link flex items-center gap-2 p-2 rounded-lg bg-slate-800/30 hover:bg-slate-800/60 transition-all group" }, [
+            React.createElement("span", { className: "text-base", key: "icon" }, src.icon),
+            React.createElement("div", { className: "flex-1", key: "text" }, [
+              React.createElement("div", { className: "text-slate-300 font-medium text-xs", key: "name" }, src.name),
+              React.createElement("div", { className: "text-slate-500 text-[9px]", key: "desc" }, src.description)
+            ]),
+            React.createElement("svg", { className: "w-3 h-3 text-slate-500 group-hover:text-orange-400", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor" }, 
+              React.createElement("path", { d: "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" }))
+          ])
+        )
+      ),
+      React.createElement("div", { className: "mt-3 pt-2 border-t border-slate-700/50 text-[10px] text-slate-500 text-center" }, 
+        "Last updated: April 2026 | Educational Resource"
+      )
+    ]);
+  };
+
+  const ContentView = ({ topic }) => {
+    const [detailTab, setDetailTab] = useState("core");
+    if (!topic) return React.createElement("div", { className: "text-center text-slate-500" }, "Select a topic");
+    
+    return React.createElement("div", { className: "animate-fadeIn" }, [
+      React.createElement("div", { className: "mb-6 flex flex-wrap gap-2 border-b border-slate-700 pb-3 glow-border" }, [
+        React.createElement("button", { onClick: () => setDetailTab("core"), className: `px-5 py-2 rounded-full text-sm font-medium transition button-soft ${detailTab === "core" ? "bg-gradient-to-r from-orange-500 to-amber-500 text-slate-900 shadow-lg" : "text-slate-400 hover:text-white hover:bg-slate-800/50"}` }, "📘 Core Content"),
+        React.createElement("button", { onClick: () => setDetailTab("sources"), className: `px-5 py-2 rounded-full text-sm font-medium transition button-soft ${detailTab === "sources" ? "bg-gradient-to-r from-orange-500 to-amber-500 text-slate-900 shadow-lg" : "text-slate-400 hover:text-white hover:bg-slate-800/50"}` }, "🌐 Sources")
+      ]),
+      React.createElement("div", { className: "bg-slate-800/40 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/60 glass-card" }, [
+        detailTab === "core" && React.createElement("div", { dangerouslySetInnerHTML: { __html: topic.details } }),
+        detailTab === "sources" && React.createElement(InternetSources, null)
+      ])
+    ]);
+  };
+
+  const MainApp = () => {
+    const [activeTopicId, setActiveTopicId] = useState("android-env-tools");
+    const currentTopic = useMemo(() => TOPICS.find(t => t.id === activeTopicId) || TOPICS[5], [activeTopicId]);
+    return React.createElement("div", { className: "flex flex-col md:flex-row min-h-screen relative z-10" }, [
+      React.createElement(Sidebar, { topics: TOPICS, activeId: activeTopicId, setActiveId: setActiveTopicId }),
+      React.createElement("main", { className: "flex-1 p-6 md:p-8 overflow-y-auto max-h-screen" }, [
+        React.createElement("div", { className: "max-w-4xl mx-auto" }, [
+          React.createElement("div", { className: "mb-8 flex items-center justify-between flex-wrap gap-3" }, [
+            React.createElement("div", null, [
+              React.createElement("h2", { className: "text-2xl md:text-3xl font-extrabold gradient-text tracking-tight" }, currentTopic.title),
+              React.createElement("div", { className: "flex gap-3 mt-2 text-xs text-slate-400" }, 
+                React.createElement("span", { className: "bg-slate-800/80 px-2 py-0.5 rounded-full border border-orange-500/30" }, currentTopic.category))
+            ]),
+            React.createElement("div", { className: "bg-gradient-to-r from-orange-500/15 to-amber-500/15 px-3 py-1 rounded-full border border-orange-500/30 text-[10px] backdrop-blur-sm" }, "App Development Library")
+          ]),
+          React.createElement(ContentView, { topic: currentTopic })
+        ])
+      ])
+    ]);
+  };
+
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(React.createElement(MainApp));
+</script>
+</body>
+</html>
